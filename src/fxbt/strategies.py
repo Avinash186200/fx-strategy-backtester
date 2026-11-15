@@ -32,7 +32,7 @@ def n_day_extreme(df: pd.DataFrame, side: str, lookback: int, max_weekday: int) 
     """Long when the close is the lowest close of the last ``lookback`` bars and
     the weekday is <= ``max_weekday``; exit on the next bar (overnight hold)."""
     c = _mid(df, "close")
-    wd = df["date"].dt.dayofweek
+    wd = df["date"].dt.day_of_week
     ext = c.rolling(lookback).min() if side == "Long" else c.rolling(lookback).max()
     entry = (c == ext) & (wd <= max_weekday)
     exit_ = pd.Series(True, index=df.index)
