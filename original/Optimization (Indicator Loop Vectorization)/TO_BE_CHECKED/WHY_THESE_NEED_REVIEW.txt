@@ -1,0 +1,90 @@
+Notebooks here have a pre-existing bug in the ORIGINAL code, unrelated to
+the exit-loop vectorization. They were left unoptimized rather than guessed at.
+
+Aaroon_indicator_strategy - Long - with parallelization.ipynb
+  Literal `ERROR` placeholder left in the entry-signal code; never finished being written.
+
+Aaroon_indicator_strategy - Short - with parallelization.ipynb
+  Literal `ERROR` placeholder left in the entry-signal code; never finished being written.
+
+Bollinger Bands on MACD Histogram Strategy - Long - with parallelization.ipynb
+  References df['Date'] (capital D), which does not exist in this dataset (only lowercase 'date') - written for a different (equity) data schema.
+
+Bollinger Bands on MACD Histogram Strategy - Short - with parallelization.ipynb
+  Same as Long: references nonexistent df['Date'].
+
+Crude_oil - Long - with parallelization.ipynb
+  Entry_signal is set to 1/0 (int) but TRADE_OPEN_Flag compares it against the string "Long" - the comparison can never be true, so no trade is ever opened.
+
+Day 1 n 2 - 3 Day Strategy - Long - with parallelization.ipynb
+  Exit_Signal assignment is commented out; df['Exit_Signal'] is never created, so the strategy cannot run.
+
+Day 1 n 2 - 3 Day Strategy - Short - with parallelization.ipynb
+  Same as Long: Exit_Signal assignment is commented out.
+
+Exhaustion Gap - Long - with parallelization.ipynb
+  References df['tickqty'], which does not exist in this dataset (only 'volume') - written for a different (equity) data schema.
+
+Exhaustion Gap - Short - with parallelization.ipynb
+  Same as Long: references nonexistent df['tickqty'].
+
+IBS strategy in FXI - Long - with parallelization.ipynb
+  Same int-vs-string mismatch bug: Entry_signal set to 1/0, compared against "Long"/"Short".
+
+IBS strategy in FXI - Short - with parallelization.ipynb
+  Same int-vs-string mismatch bug as the Long version.
+
+January Effect- Short - with parallelization.ipynb
+  Entry_signal condition is `df['ma1'] < df['ma1']` (a column compared to itself) - always False, so no trade is ever opened.
+
+MFI - Long - with parallelization.ipynb
+  Exit_Signal assignment is commented out; df['Exit_Signal'] is never created, so the strategy cannot run.
+
+MFI - Short - with parallelization.ipynb
+  Same as Long: Exit_Signal assignment is commented out.
+
+Momentum_s1 - Long - with parallelization.ipynb
+  Breakout condition compares askclose to its own rolling max/min, which by construction includes the current bar - askclose can never exceed (or fall below) a window that includes itself, so the condition is mathematically impossible to satisfy.
+
+Momentum_s1 - Short - with parallelization.ipynb
+  Same rolling-window-includes-today bug as the Long version (mirrored for the short side).
+
+Momentum_s2 - Long - with parallelization.ipynb
+  Same rolling-max-includes-today bug as Momentum_s1 - Long.
+
+Monday_Blues - Short - with parallelization.ipynb
+  Zero trades generated across the full parameter grid x all symbols (Long variant is fine) - needs a human look at the Short-side entry condition before trusting it.
+
+Overnight Strategies_4- Short - with parallelization.ipynb
+  Unclosed parenthesis in the Exit_Signal np.where(...) call - a genuine syntax error, would not even parse as-is.
+
+Overnight_s1_s2 - Long - with parallelization.ipynb
+  Exit_Signal assignment is commented out; df['Exit_Signal'] is never created, so the strategy cannot run.
+
+Overnight_s1_s2 - Short - with parallelization.ipynb
+  Same as Long: Exit_Signal assignment is commented out.
+
+Overnight_s3 - Long - with parallelization.ipynb
+  Exit_Signal assignment is commented out; df['Exit_Signal'] is never created, so the strategy cannot run.
+
+Overnight_s3 - Short - with parallelization.ipynb
+  Same as Long: Exit_Signal assignment is commented out.
+
+Overnight_s4 - Long - with parallelization.ipynb
+  Exit_Signal assignment is commented out; df['Exit_Signal'] is never created, so the strategy cannot run.
+
+Overnight_s4 - Short - with parallelization.ipynb
+  Same as Long: Exit_Signal assignment is commented out.
+
+Parabolic Sar2 s2 - Short - with parallelization.ipynb
+  Entry_signal is computed and labeled "Long", but TRADE_OPEN_Flag checks for "Short" - label mismatch means no trade is ever opened.
+
+Swing strategy 8 - Short - with parallelization.ipynb
+  Zero trades generated across the full parameter grid x all symbols - needs a human look at the entry condition before trusting it.
+
+WTI Crude Oil - Long - with parallelization.ipynb
+  Same int-vs-string mismatch bug as Crude_oil: Entry_signal set to 1/0, compared against "Long".
+
+january effect 1- Short - with parallelization.ipynb
+  Same always-False self-comparison bug as 'January Effect- Short'.
+

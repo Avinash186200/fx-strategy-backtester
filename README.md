@@ -1,10 +1,10 @@
 # FX Strategy Backtester
 
+[![CI](https://github.com/Avinash186200/fx-strategy-backtester/actions/workflows/ci.yml/badge.svg)](https://github.com/Avinash186200/fx-strategy-backtester/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 A daily-bar backtester for rule-based FX strategies. It runs a grid of parameter sets per strategy and per currency pair, and picks parameters month by month with a walk-forward rule. Then it reports how the picks actually did out of sample, after spread and slippage.
 
 I built the original as a research pipeline: a few hundred strategy notebooks (rule families, each with a Long and a Short copy), plus scripts for the monthly rollup, the walk-forward selection and portfolio construction. This repo is a clean rewrite of the core engine and six representative strategies. The price data was proprietary, so it is not included. Everything runs on **synthetic bid/ask daily bars with the same columns**.
-
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
 ## At a glance
 
@@ -103,6 +103,15 @@ python scripts/run_backtest.py                              # synthetic
 python scripts/run_backtest.py --prices your_bars.csv --slippage-pips 1.0
 ```
 
+## Original research code
+
+[`original/`](original/README.md) holds the code as I first wrote it for this work, sanitised and nothing else:
+client, company and person names replaced, credentials and local paths removed, data files and notebook outputs
+dropped. It is kept so the real work can be read alongside the maintained version. Some of it contains the issues
+described above; comparing the two shows each fix.
+
 ## License
 
 MIT
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [CHANGELOG](CHANGELOG.md).
