@@ -2,6 +2,11 @@
 
 [![CI](https://github.com/Avinash186200/fx-strategy-backtester/actions/workflows/ci.yml/badge.svg)](https://github.com/Avinash186200/fx-strategy-backtester/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+## Watch
+
+- Video walkthrough: [Data Leakage, Walk-Forward Validation, Purging and Embargo](https://youtu.be/QTZUTdkPCxQ)
+- Video walkthrough: [Combinatorial Purged CV, Deflated Sharpe and PBO Explained](https://youtu.be/6KIUmIWWHMQ)
+
 ## What problem this solves
 
 If you test enough trading rules and parameter settings on past prices, one of them will look good by luck. This repo shows how to test a family of FX rules honestly: pick parameters using only the past, trade them in the next month, pay the spread, and count every trade. On pure noise it reports no edge, which is how you know the test itself is not fooling you.
